@@ -7,9 +7,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -70,29 +72,32 @@ fun CurrencyConverterApp() {
 
             Spacer(modifier = Modifier.height(16.dp))
                 var inputValue by remember { mutableStateOf("") }
-                BasicTextField(
-                    value = inputValue,
-                    onValueChange = { inputValue = it },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(15.dp),
-                    singleLine = true,
-                    decorationBox = { innerTextField ->
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(8.dp)
-                                .background(Color.LightGray),
-                            contentAlignment = Alignment.CenterStart
-                        ) {
-                            if (inputValue.isEmpty()) Text(
+            BasicTextField(
+                value = inputValue,
+                onValueChange = { inputValue = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(15.dp),
+                singleLine = true,
+                textStyle = LocalTextStyle.current.copy(color = Color.Black),
+                decorationBox = { innerTextField ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp)
+                            .background(Color.White, shape = RoundedCornerShape(4.dp))
+                            .border(1.dp, Color.Black, shape = RoundedCornerShape(4.dp)),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        if (inputValue.isEmpty())
+                            Text(
                                 stringResource(id = R.string.enter_value_hint),
-                                color = Color.Gray
+                                color = Color.Black
                             )
-                            innerTextField()
-                        }
+                        innerTextField()
                     }
-               )
+                }
+            )
 
             Spacer(modifier = Modifier.height(16.dp))
 
